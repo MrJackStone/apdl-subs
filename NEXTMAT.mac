@@ -1,0 +1,48 @@
+! nextmat , output , count
+! NEXTMAT , ARG1   , ARG2
+
+! Description:
+! Returns the next N undefined material model numbers.
+
+! Arguments:
+! ARG1: output  -  name of the parameter to which the results will be assigned (defaults to _OUTPUT)
+! ARG2: count   -  number of material models to return (defaults to 1)
+
+! Local parameters:
+! ar20: parType
+! ar21: outputParmName
+! ar22: outputSize
+! ar30: maxMat
+! ar31: freeMat
+
+
+! Parse inputs
+ar21 = '_OUTPUT'
+*get,ar20,parm,ARG1,type
+*if,ar20,eq,3,then
+  ar21 = ARG1
+*endif
+
+ar22 = 1
+*if,ARG2,gt,1,then
+  ar22 = ARG2
+*endif
+
+! Prepare environment
+*del,%ar21%,,nopr
+
+! Get next free material model number
+*get,ar30,mat,,num,max
+ar31 = ar30+1
+
+! Save next material model(s) to output param
+*if,ar22,eq,1,then
+  ! Scalar output
+  %ar21% = ar31
+
+*elseif,ar22,gt,1,then
+  ! Array output
+  *dim,%ar21%,,ARG2
+  *vfill,%ar21%,ramp,ar31,1
+
+*endif
