@@ -1,5 +1,5 @@
-! VIEW2W , layout , keepView , insideWindow , keepExisting , windowA , windowB
-! VIEW2W , arg1   , arg2     , arg3         , arg4         , arg5    , arg6
+! VIEW2W , layout , keepView , insideWindow , keepExisting , windowA , windowB , splitFactor
+! VIEW2W , arg1   , arg2     , arg3         , arg4         , arg5    , arg6    , ARG7
 
 ! Description:
 ! Activates display in two windows. Window 1 occupies the left half of the screen and window 2
@@ -20,6 +20,11 @@
 !                           [1] keep current layout
 ! arg5: windowA       -  number of top/left window (must be between 1 and 5, and defaults to 1)
 ! arg6: windowB       -  number of bottom/right window (must be between 1 and 5, and defaults to 2)
+! ARG7: splitFactor   -  numerical factor between 0 and 1 that determines the relative size of the
+!                        two windows. A value of either 0 or 1 defaults to 0.5, meaning both windows
+!                        will have the same size. A value of 0.25, for instance, means 25% of the
+!                        available space will be used for window 'A' and the remaining 70% will be
+!                        used for window 'B'.
 
 ! Local parameters:
 ! AR20: parType
@@ -29,11 +34,21 @@
 ! AR24: yMax
 ! AR25: xMid
 ! AR26: yMid
+! ar28: smallNumber
 ! AR31: windowAnumber
 ! AR32: windowBnumber
 
 ! Global parameters (erased at the end of this subroutine):
 ! -
+
+
+ar28 = 1e-4
+
+! Parse inputs
+ar27 = 0.5
+*if,ARG7,gt,ar28,and,ARG7,lt,1,then
+  ar27 = ARG7
+*endif
 
 ! Set numbers for windows A and B
 AR31=1
@@ -65,8 +80,8 @@ AR32=2
   AR24 =  1.00
 *endif
 
-AR25=(AR22+AR21)/2
-AR26=(AR24+AR23)/2
+ar25 = ar21+(ar22-ar21)*ar27
+ar26 = ar23+(ar24-ar23)*ar27
 
 ! Create window layout
 *if,arg4,ne,1,then
